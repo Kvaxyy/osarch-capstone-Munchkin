@@ -1,7 +1,7 @@
 # Densaulyq Family Clinic - standard IT environment (team Munchkin)
 
 IFT 103 Operating System Architecture - capstone, Innotech University, Almaty. **Variant 3.**
-Team **TEAMNAME**: Tair Katranov, Aruzhan Amirgali, Robert Mirdzhalilov.
+Team **Munchkin**: Tair Katranov, Aruzhan Amirgali, Robert Mirdzhalilov.
 
 Status: **Milestone 1** (13 Dec 2026) - repository structure, architecture v1, two decisions, both nodes ping each other.
 
