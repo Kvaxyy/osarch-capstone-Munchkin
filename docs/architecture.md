@@ -53,7 +53,7 @@ scripts and the walkthrough in Milestone 2.
 - **Reception gets its own folder.** Receptionists still need appointments and contact data. If we only
   say "no" they will ask a doctor for the password, and we are back to today.
 - **The two lab nodes communicate through NAT Network.** The ping evidence confirms
-  communication between them; other access paths still need to be tested (decision 1).
+  communication between them.
 
 ## Lab vs. real clinic
 
