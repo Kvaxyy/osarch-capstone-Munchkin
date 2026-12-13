@@ -15,8 +15,8 @@
   Needs a second adapter on any VM that must download updates.
 
 **Chose:** Host-only network `dens-lan`, 192.168.56.0/24, DHCP off. `srv-dens01` has adapter 1 on
-`dens-lan` (static 192.168.56.10) and adapter 2 as NAT (DHCP, updates only). `WIN-RECEPT01` has only
-adapter 1 (static 192.168.56.21).
+`dens-lan` (static 10.0.2.5) and adapter 2 as NAT (DHCP, updates only). `WIN-RECEPT01` has only
+adapter 1 (static 10.0.2.4).
 
 **Why:**
 1. It behaves the same on all three laptops. On Linux and macOS hosts VirtualBox only accepts host-only
