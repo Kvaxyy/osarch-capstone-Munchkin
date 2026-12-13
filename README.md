@@ -54,9 +54,9 @@ So far (Milestone 1): host-only network -> `srv-dens01` -> `WIN-RECEPT01` -> bot
 
 | Member | Main responsibility | Also did |
 |--------|--------------------|----------|
-| Tair Katranov | Sets up the Linux VM and network, tests connectivity, and develops the Bash script and scheduled job. | Prompt engeneering. |
-| Aruzhan Amirgali | Creates the network diagram, records technical decisions, collects evidence, and checks the GitHub repository. | Prompt engeneering. |
-| Robert Mirdzhalilov | Sets up the Windows VM, tests network connectivity, and develops the PowerShell script. | Prompt engeneering. |
+| Tair Katranov | Sets up the Linux VM and network, tests connectivity, and develops the Bash script and scheduled job. | Prompt engineering. |
+| Aruzhan Amirgali | Creates the network diagram, records technical decisions, collects evidence, and checks the GitHub repository. | Prompt engineering. |
+| Robert Mirdzhalilov | Sets up the Windows VM, tests network connectivity, and develops the PowerShell script. | Prompt engineering. |
 
 Week-by-week: [BUILD-LOG.md](BUILD-LOG.md).
 
