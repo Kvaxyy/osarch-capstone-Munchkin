@@ -22,8 +22,6 @@ placing the VMs directly on the physical campus or home network.
 
 **Cost / limitation:** NAT Network may allow outbound Internet access on both nodes,
 which needs an explicit clinic policy. Access from the host may require port forwarding.
-The ping output does not establish the subnet mask, DHCP configuration, host access, or
-Internet access. Verify these on the VMs with `ipconfig`, `ip a`, and adapter settings.
 
 ## Decision 2: Where the patient records live and how access is controlled
 
