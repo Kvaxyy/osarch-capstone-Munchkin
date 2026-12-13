@@ -40,8 +40,8 @@ doctor/nurse tests if the laptops have enough RAM.
 | Address | Node | Services, ports | Who may connect |
 |---------|------|-----------------|-----------------|
 | 192.168.56.1 | host laptop (host-only adapter) | - | SSH to the server for administration |
-| 192.168.56.10 | srv-dens01 | SSH 22, SMB 445 | dens-lan only |
-| 192.168.56.21 | WIN-RECEPT01 | none inbound except ping (ICMP echo) | dens-lan only |
+| 10.0.2.5 | srv-dens01 | SSH 22, SMB 445 | dens-lan only |
+| 10.0.2.4 | WIN-RECEPT01 | none inbound except ping (ICMP echo) | dens-lan only |
 | 192.168.56.22 - .29 | reserved for more Windows PCs | | |
 | 10.0.2.15 | srv-dens01, adapter 2 (NAT) | outbound only | nobody from outside |
 
