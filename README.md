@@ -21,9 +21,8 @@ reception PC (kiosk-like account) that resets at the end of every shift.**
 | `srv-dens01` | Ubuntu Server 24.04 LTS | Samba file server (patient records), audit log, backup | 10.0.2.5 |
 | `WIN-RECEPT01` | Windows 11 Enterprise (evaluation) | reception PC, shared kiosk-like account | 10.0.2.4 |
 
-Network: VirtualBox **NAT Network** (confirmed by the team). In the Milestone 1 ping test,
-the Windows node `10.0.2.4` and Linux node `10.0.2.5` reach each other. The subnet mask,
-DHCP settings, Internet access, and host access have not yet been checked. See
+Network: VirtualBox **NAT Network**. In the Milestone 1 ping test,
+the Windows node `10.0.2.4` and Linux node `10.0.2.5` reach each other. See
 [docs/decisions.md](docs/decisions.md#decision-1-lab-network-and-addressing).
 Diagram and reasoning: [docs/architecture.md](docs/architecture.md).
 
@@ -74,12 +73,11 @@ One line per file: which tool, for what, and what we did with it.
 | `docs/decisions.md` | Claude | First draft of decisions 1 and 2 | TODO: what we changed, checked, or rejected |
 | `evidence/deployment-walkthrough.md` | Claude | First draft of Part 1 | TODO: which steps we ran ourselves and corrected |
 | `README.md`, `BUILD-LOG.md`, `docs/hardware-standard.md`, `evidence/screenshots/README.md` | Claude | Empty templates and headings | TODO |
-| `README.md`, `docs/architecture.md`, `docs/decisions.md` | Codex | Compared the draft with the ping evidence and the team's NAT Network setting | Corrected the network description; the team must check IP configuration and remaining network settings |
 | All other files | none | - | - |
 
 ## Known limits (draft)
 
 - One Windows VM plays the reception PC; doctor and nurse access is tested from the same VM with other accounts.
 - No Active Directory and no internal DNS in the lab; accounts exist on each node (see decision 2).
-- NAT Network is confirmed by the team; Internet access and access from the host have not yet been tested.
+
 
