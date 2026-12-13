@@ -55,8 +55,8 @@ So far (Milestone 1): host-only network -> `srv-dens01` -> `WIN-RECEPT01` -> bot
 | Member | Main responsibility | Also did |
 |--------|--------------------|----------|
 | Tair Katranov | TODO | TODO |
-| TODO member 2 | TODO | TODO |
-| TODO member 3 | TODO | TODO |
+| Aruzhan Amirgali | TODO | TODO |
+| Robert Mirdzhalilov | TODO | TODO |
 
 Week-by-week: [BUILD-LOG.md](BUILD-LOG.md).
 
