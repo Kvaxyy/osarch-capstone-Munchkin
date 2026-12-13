@@ -78,6 +78,6 @@ One line per file: which tool, for what, and what we did with it.
 ## Known limits (draft)
 
 - One Windows VM plays the reception PC; doctor and nurse access is tested from the same VM with other accounts.
-- No Active Directory and no internal DNS in the lab; accounts exist on each node (see decision 2).
+- No Active Directory and no internal DNS in the lab; accounts exist on each node (see decision 2). .
 
 
