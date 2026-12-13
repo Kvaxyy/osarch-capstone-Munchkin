@@ -18,8 +18,8 @@ reception PC (kiosk-like account) that resets at the end of every shift.**
 
 | Node | OS | Role | IP |
 |------|----|------|----|
-| `srv-dens01` | Ubuntu Server 24.04 LTS | Samba file server (patient records), audit log, backup | 192.168.56.10 (static) |
-| `WIN-RECEPT01` | Windows 11 Enterprise (evaluation) | reception PC, shared kiosk-like account | 192.168.56.21 (static) |
+| `srv-dens01` | Ubuntu Server 24.04 LTS | Samba file server (patient records), audit log, backup | 10.0.2.5 |
+| `WIN-RECEPT01` | Windows 11 Enterprise (evaluation) | reception PC, shared kiosk-like account | 10.0.2.4 |
 
 Network: VirtualBox host-only network `dens-lan`, 192.168.56.0/24. Why this and not NAT Network or
 bridged: [docs/decisions.md](docs/decisions.md#decision-1-lab-network-type).
