@@ -1,1 +1,79 @@
-# osarch-capstone-name
+# Densaulyq Family Clinic - standard IT environment (team TEAMNAME)
+
+IFT 103 Operating System Architecture - capstone, Innotech University, Almaty. **Variant 3.**
+Team **TEAMNAME**: Tair Katranov, Aruzhan Amirgali, Robert Mirdzhalilov.
+
+Status: **Milestone 1** (13 Dec 2026) - repository structure, architecture v1, two decisions, both nodes ping each other.
+
+## What this is
+
+Densaulyq Family Clinic is a 20-person clinic: 8 doctors, 6 nurses, 3 receptionists, 2 lab staff and
+1 administrator. Today every PC has the same shared password and patient files sit in a shared folder
+that anyone can open. The head doctor's request: *receptionists must not open medical records, and the
+reception PC is used by three people in shifts.*
+
+This repository is the clinic's standard environment, built as a virtual lab. The special requirement of
+our variant: **role-based access to the patient-records folder with a log of who opened it, and a shared
+reception PC (kiosk-like account) that resets at the end of every shift.**
+
+| Node | OS | Role | IP |
+|------|----|------|----|
+| `srv-dens01` | Ubuntu Server 24.04 LTS | Samba file server (patient records), audit log, backup | 192.168.56.10 (static) |
+| `WIN-RECEPT01` | Windows 11 Enterprise (evaluation) | reception PC, shared kiosk-like account | 192.168.56.21 (static) |
+
+Network: VirtualBox host-only network `dens-lan`, 192.168.56.0/24. Why this and not NAT Network or
+bridged: [docs/decisions.md](docs/decisions.md#decision-1-lab-network-type).
+Diagram and reasoning: [docs/architecture.md](docs/architecture.md).
+
+```
+README.md                 this file
+BUILD-LOG.md              who did what, week by week
+docs/                     architecture, hardware standard, decisions
+scripts/powershell/       PowerShell scripts (Milestone 2-3)
+scripts/bash/             bash scripts (Milestone 2-3)
+runbooks/                 the three most likely failures (Milestone 3)
+evidence/                 deployment walkthrough, screenshots
+```
+
+## Deploy
+
+Full commands and a check for every step: [evidence/deployment-walkthrough.md](evidence/deployment-walkthrough.md).
+So far (Milestone 1): host-only network -> `srv-dens01` -> `WIN-RECEPT01` -> both nodes ping each other.
+
+## Automation and why each shell
+
+| Task | Script | Shell | Why this shell |
+|------|--------|-------|----------------|
+| Onboarding (Windows node) | TODO | TODO | TODO |
+| Onboarding (Linux node) | TODO | TODO | TODO |
+| Inventory | TODO | TODO | TODO |
+| Scheduled job | TODO | TODO | TODO |
+| Reception PC reset | TODO | TODO | TODO |
+
+## Who did what
+
+| Member | Main responsibility | Also did |
+|--------|--------------------|----------|
+| Tair Katranov | TODO | TODO |
+| TODO member 2 | TODO | TODO |
+| TODO member 3 | TODO | TODO |
+
+Week-by-week: [BUILD-LOG.md](BUILD-LOG.md).
+
+## AI-use declaration
+
+One line per file: which tool, for what, and what we did with it.
+
+| File | Tool | Used for | What we did with it |
+|------|------|----------|---------------------|
+| `docs/architecture.md` | Claude | First draft of the structure, diagram and tables | TODO: what we changed, checked, or rejected |
+| `docs/decisions.md` | Claude | First draft of decisions 1 and 2 | TODO: what we changed, checked, or rejected |
+| `evidence/deployment-walkthrough.md` | Claude | First draft of Part 1 | TODO: which steps we ran ourselves and corrected |
+| `README.md`, `BUILD-LOG.md`, `docs/hardware-standard.md`, `evidence/screenshots/README.md` | Claude | Empty templates and headings | TODO |
+| All other files | none | - | - |
+
+## Known limits (draft)
+
+- One Windows VM plays the reception PC; doctor and nurse access is tested from the same VM with other accounts.
+- No Active Directory and no internal DNS in the lab; accounts exist on each node (see decision 2).
+- The Windows node has no Internet in the lab (host-only network only).
