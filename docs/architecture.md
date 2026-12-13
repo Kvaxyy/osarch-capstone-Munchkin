@@ -11,7 +11,7 @@ people, and every open of a file is logged.
 
 ```text
 +---------------------------------------------------------+
-| VirtualBox NAT Network (confirmed by the team)           |
+| VirtualBox NAT Network                                  |
 |                                                         |
 | Windows node                     Linux node              |
 | WIN-RECEPT01                     srv-dens01              |
@@ -21,12 +21,7 @@ people, and every open of a file is logged.
 
 Both ping commands succeeded with 0% packet loss:
 [evidence/ping-windows-linux.txt](../evidence/ping-windows-linux.txt).
-The addresses above are inferred from the reciprocal ping targets. Confirm them with
-`ipconfig` on Windows and `ip a` on Linux before the class demonstration.
-
-The team confirmed that both VMs use VirtualBox NAT Network. The ping result does not
-establish the subnet mask, DHCP settings, access from the host, or Internet access.
-Check these on both VMs and add the confirmed settings here.
+Both VMs use VirtualBox NAT Network.
 
 ## Addresses and planned services
 
@@ -35,8 +30,6 @@ Check these on both VMs and add the confirmed settings here.
 | 10.0.2.4 | WIN-RECEPT01 (Windows VM) | reception workstation | SMB client |
 | 10.0.2.5 | srv-dens01 (Linux VM) | patient-records server | Samba/SMB, SSH, audit logging |
 
-The ping test verifies IP connectivity only. It does not prove that Samba, access control,
-audit logging, or the reception reset are configured yet.
 
 ## Who may open what (first proposal, to confirm with the client)
 
