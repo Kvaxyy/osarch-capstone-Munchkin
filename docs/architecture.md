@@ -1,4 +1,4 @@
-# Architecture (v1 - Milestone 1)
+# Architecture (v2 - Milestone 2)
 
 ## The clinic in one paragraph
 
@@ -41,8 +41,17 @@ Both VMs use VirtualBox NAT Network.
 
 Implementation idea: one Linux group per role (`clin-doctors`, `clin-nurses`, `clin-lab`,
 `clin-reception`, `clin-admin`), folder rights by group, and Samba's `vfs_full_audit` module writing
-every open (allowed and denied) with user name, client IP and file path to a log file. Details go into the
-scripts and the walkthrough in Milestone 2.
+every open (allowed and denied) with user name, client IP and file path to a log file.
+
+Built so far: the five groups, the three folders with the rights in the table
+([setup-server.sh](../scripts/bash/setup-server.sh)), and a personal folder
+`/srv/clinic/home/<user>` for every employee. Not built yet: the Samba shares and the audit log.
+
+```text
+WIN-RECEPT01                                   srv-dens01
+New-Employee.ps1   ------ SSH (port 22) -----> clinic-onboard    (account, group, folder, Samba)
+Get-Inventory.ps1  ------ SSH (port 22) -----> clinic-inventory  (one CSV line back)
+```
 
 ## Reasoning
 
@@ -52,8 +61,8 @@ scripts and the walkthrough in Milestone 2.
   new set of folder rights.
 - **Reception gets its own folder.** Receptionists still need appointments and contact data. If we only
   say "no" they will ask a doctor for the password, and we are back to today.
-- **The two lab nodes communicate through NAT Network.** The ping evidence confirms
-  communication between them.
+- **NAT Network for the lab.** Both VMs reach each other and can download updates, without appearing on
+  the campus or home network (decision 1).
 
 ## Lab vs. real clinic
 
@@ -61,7 +70,7 @@ scripts and the walkthrough in Milestone 2.
 |-----|-------------|
 | VirtualBox NAT Network; VMs reachable at 10.0.2.4 and 10.0.2.5 | One private office subnet behind the clinic router, e.g. 10.30.0.0/24 |
 | WIN-RECEPT01 plays the reception PC (and the test PC for other roles) | 1 reception PC + 8 doctor, 6 nurse, 2 lab and 1 administrator PCs |
-| Planned: a VirtualBox snapshot or other reset method for the reception PC | Real reset at shift end (method decided in Milestone 2) |
+| Planned: a VirtualBox snapshot or other reset method for the reception PC | Real reset at shift end (method not decided yet, Milestone 3) |
 | Second virtual disk for backup | Second physical disk in the server |
 
 ## Open questions and candidate gaps (to resolve in decisions.md before week 16)
