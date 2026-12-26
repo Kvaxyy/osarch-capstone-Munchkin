@@ -8,4 +8,4 @@
 ## 22.12/26.12 (Milestone 2)
 - Robert: committed scripts, hardware standard, decisions 3–6 (drafted with Claude)
 - Aruzhan: Created BUILD-LOG.md, final check of all files.
-- Tair: 
+- Tair: Configured the VM
